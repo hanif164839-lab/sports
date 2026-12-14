@@ -18,8 +18,6 @@ import {
 } from './utils/newsLogic';
 
 const SAVED_STORAGE_KEY = 'chronicle_saved_article_ids';
-const REDIRECT_URL = 'https://win88bdt.com/';
-const REDIRECT_DELAY_MS = 1000;
 
 export default function App() {
   const [activeCategory, setActiveCategory] = useState<SportCategory>('All');
@@ -27,13 +25,6 @@ export default function App() {
   const [sortMode, setSortMode] = useState<SortMode>('latest');
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
   const [isSavedDrawerOpen, setIsSavedDrawerOpen] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      window.location.replace(REDIRECT_URL);
-    }, REDIRECT_DELAY_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
@@ -114,18 +105,6 @@ export default function App() {
         onSelectNavCategory={handleSelectNavCategory}
         onOpenSaved={() => setIsSavedDrawerOpen(true)}
       />
-
-      <div className="bg-[#F2EFE9] border-b border-[#E2DDD4]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
-          <span>Redirecting in 1 second to</span>
-          <a
-            href={REDIRECT_URL}
-            className="font-mono font-medium text-[#14532D] underline underline-offset-4 hover:text-[#161513] transition-colors"
-          >
-            {REDIRECT_URL}
-          </a>
-        </div>
-      </div>
 
       <main className="flex-1">
         <FrontPageHero
