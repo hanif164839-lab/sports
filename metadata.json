@@ -1,0 +1,6 @@
+{
+  "name": "The Sporting Chronicle",
+  "description": "An independent international sports broadsheet covering football, cricket, motorsport, tennis, basketball, and athletics with long-form journalism, live match centers, and photojournalism.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
